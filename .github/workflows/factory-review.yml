@@ -1,0 +1,29 @@
+name: Factory review
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to review
+        required: true
+        type: string
+      allow_untrusted_ref:
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  checks: write
+
+jobs:
+  review:
+    uses: heliowap/CI_pipeline/.github/workflows/factory-review.yml@77fc12731a9749e1f59c6a240f74e2fc0a13172f
+    secrets:
+      FACTORY_APP_PRIVATE_KEY: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+    with:
+      pr_number: ${{ github.event.pull_request.number || inputs.pr_number }}
+      factory_ref: 77fc12731a9749e1f59c6a240f74e2fc0a13172f
+      runs_on: '["ubuntu-latest"]'
+      allow_untrusted_ref: ${{ inputs.allow_untrusted_ref || false }}
